@@ -55,7 +55,7 @@ If no issue exists, report the handover file path in chat instead.
 # Handover — <one line stating the current result or blocker>
 
 ## Result or blocker now
-<1-2 sentences: where the work stands, or "none" if nothing is blocked>
+<1-2 sentences: the current result, or the blocker if work cannot continue>
 
 ## Where it started
 <2-3 sentences: what was asked, key framing or constraints that emerged>
