@@ -27,7 +27,16 @@ REQUIRED_SKILL_TERMS = (
     "leads with the outcome",
     "has not seen its tool calls",
     "without terms it coined",
+    "report every semantic finding it can support with evidence, with no cap on count and no severity cutoff",
+    "`blocking`, `apply-if-cheap`, or `note`",
+    "the only definition of what blocks",
+    "Calibration signal for the orchestrator, not an instruction to the reviewer",
+    "it does not reopen resolved mechanical ones",
 )
+FORBIDDEN_SKILL_PATTERNS = {
+    "reviewer limited by severity": r"only correctness/security/data-loss/missing-acceptance-test findings are blocking",
+    "reviewer targeted to a count": r"Target 0-3 actionable findings",
+}
 # Each rule must hold within its own list item, whitespace-normalised.
 RULE_ITEM_TERMS = {
     "Finish, or hand over": (
@@ -98,6 +107,9 @@ def validate() -> list[str]:
     for term in REQUIRED_SKILL_TERMS:
         if term not in skill:
             failures.append(f"SKILL.md is missing required contract text: {term}")
+    for name, pattern in FORBIDDEN_SKILL_PATTERNS.items():
+        if re.search(pattern, skill):
+            failures.append(f"SKILL.md contradicts the report-everything rule: {name}")
     for label, terms in RULE_ITEM_TERMS.items():
         item = rule_item(skill, label)
         if not item:

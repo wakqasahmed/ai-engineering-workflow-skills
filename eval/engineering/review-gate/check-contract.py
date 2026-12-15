@@ -14,7 +14,10 @@ CONTRACT_RULES = {
     "automation findings first": r"Read Alibaba Code Review's findings and the GitHub CI/check results on the PR before starting the independent review",
     "semantic scope": r"requirements compliance, correctness, regressions, security/authorization, contract/integration risk, and acceptance-test adequacy",
     "do not duplicate mechanical checks": r"Do not repeat resolved lint, formatting, conventional-style, or straightforward static-analysis findings",
-    "explicit review record": r"Post concrete findings or explicitly state no blocking issues\.",
+    "explicit review record": r"or explicitly state no blocking issues\.",
+    "report every finding": r"Post every semantic finding you can support with evidence, each labelled with a severity \(`blocking`, `apply-if-cheap`, or `note`\) and a confidence",
+    "no cap on reporting": r"with no cap on count and no severity cutoff",
+    "blocking defined elsewhere": r"against the Blocker-Severity Policy in `subagent-pipeline`",
     "ci hard gate": r"CI remains a hard merge gate",
     "review record requirement": r"Do not merge non-trivial work without a review record\.",
 }

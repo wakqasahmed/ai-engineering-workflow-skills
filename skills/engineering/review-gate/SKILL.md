@@ -20,7 +20,7 @@ Use this after implementation and before merge.
 4. Review spec compliance before code style.
 5. Check business logic and edge cases, regressions and compatibility, security and authorization, API/database/queue/integration contracts, and test adequacy including missing acceptance tests (see [canonical reviewer scope checklist](references/reviewer-scope-checklist.md), which already covers backwards-compatibility explicitly).
 6. Revisit an Alibaba Code Review or CI finding only when it indicates an unresolved correctness, security, data-loss, configuration, or acceptance-criteria issue — not to relitigate style or formatting.
-7. Post concrete findings or explicitly state no blocking issues. Do not repeat resolved lint, formatting, conventional-style, or straightforward static-analysis findings already covered by CI or automated review.
+7. Post every semantic finding you can support with evidence, each labelled with a severity (`blocking`, `apply-if-cheap`, or `note`) and a confidence (`high`, `medium`, or `low`), or explicitly state no blocking issues. Do not repeat resolved lint, formatting, conventional-style, or straightforward static-analysis findings already covered by CI or automated review.
 8. Apply review findings before merge.
 
 ## Two-Axis Review Structure
@@ -53,6 +53,8 @@ Use these 12 smells as semantic heuristics during review. Documented repository 
 
 The reviewer should read the issue, acceptance criteria, automated review output (if present), CI results, and the PR diff first. Pull more context only when needed.
 
+Report every finding you can support with evidence, with no cap on count and no severity cutoff: a reviewer told to report only serious issues or to be conservative follows that literally and reports less. Label each finding's severity and confidence, and report low-confidence findings as such. Deciding what blocks is a separate step, done by the orchestrator or fixer against the Blocker-Severity Policy in `subagent-pipeline`; your labels are a proposal for that step.
+
 ## Proportional Performance & Reliability Checks
 
 Scale the depth of performance review to the PR's Risk Level (do not prematurely optimize; do not ignore an obvious regression):
@@ -60,6 +62,8 @@ Scale the depth of performance review to the PR's Risk Level (do not prematurely
 - **Low Risk**: Skip dedicated performance checks unless the diff introduces an obvious infinite loop or severe memory leak.
 - **Medium Risk**: Check for obvious algorithmic regressions (e.g. $O(N^2)$ loops where $O(N)$ was standard), N+1 queries in modified routes/queries, missing caching where an existing project pattern supplies it, and resource cleanup.
 - **High Risk**: Check concurrency limits, network timeouts and retries on external calls, queue payload sizes, lock contention/slow migrations, and deterministic failure-path resource cleanup.
+
+For high-risk PRs, run two passes: a fast pass at low or medium effort first, then a higher-effort pass. Review accuracy holds at lower effort, so the first pass is cheap and the second pass spends effort where the risk is.
 
 ## Merge Rule
 
