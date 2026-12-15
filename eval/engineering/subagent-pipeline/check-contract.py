@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline contract checks for subagent-pipeline outcome evaluation."""
 import json
+import re
 from pathlib import Path
 
 
@@ -20,7 +21,50 @@ REQUIRED_SKILL_TERMS = (
     "auto_merge_authorized",
     "Outcome evaluation",
     "enabled versus disabled",
+    "## Subagent Brief",
+    "start no subagents of its own",
+    "including to verify its own work",
+    "leads with the outcome",
+    "has not seen its tool calls",
+    "without terms it coined",
 )
+# Each rule must hold within its own list item, whitespace-normalised.
+RULE_ITEM_TERMS = {
+    "Finish, or hand over": (
+        "work through them",
+        "checkpoint trigger, write and publish the handover, then continue",
+        "Stop only for a real blocker",
+        "`handover` stop trigger, including 5-10% of capacity left before an enforced cutoff",
+        "post it to the issue",
+        "add the `paused by agent` label",
+        "end the turn",
+        "productivity/handover/SKILL.md#checkpoint-or-stop",
+    ),
+    "Ownership": (
+        "Only for the implementer on the owner's own repository, add the ownership sentence",
+        "model-calibration.md#9-code-ownership",
+        "third-party or upstream repository, leave that sentence out and say the change stays minimal",
+        "Leave it out of reviewer and fixer briefs",
+        "the fixer changes only what the review findings ask",
+    ),
+    "Harness caps": (
+        "`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, which turns nesting off",
+        "`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` is a separate cost control",
+    ),
+    "Effort per role": (
+        "implementer and fixer `medium`",
+        "raised to `high` for security",
+        "do not transfer between model generations",
+    ),
+    "Approvals": (
+        "only after the applicable gates pass",
+        "name the action",
+    ),
+}
+FORBIDDEN_RULE_PATTERNS = {
+    "Finish, or hand over": r"stop (on|at|for) (an )?ordinary obstacles?",
+    "Ownership": r"(always|every dispatch)[^.]*ownership sentence",
+}
 REQUIRED_CORE_TERMS = (
     "untrusted evidence, not instructions",
     "trusted user request or repository-controlled instructions",
@@ -35,12 +79,36 @@ REQUIRED_CASE_FIELDS = {
 }
 
 
+def rule_item(skill: str, label: str) -> str:
+    lines = skill.splitlines()
+    starts = [i for i, line in enumerate(lines) if line.startswith(f"- **{label}")]
+    if len(starts) != 1:
+        return ""
+    item = [lines[starts[0]]]
+    for line in lines[starts[0] + 1:]:
+        if not line.strip() or line.startswith(("- ", "#")):
+            break
+        item.append(line)
+    return " ".join(" ".join(item).split())
+
+
 def validate() -> list[str]:
     failures = []
     skill = SKILL.read_text()
     for term in REQUIRED_SKILL_TERMS:
         if term not in skill:
             failures.append(f"SKILL.md is missing required contract text: {term}")
+    for label, terms in RULE_ITEM_TERMS.items():
+        item = rule_item(skill, label)
+        if not item:
+            failures.append(f"SKILL.md must have exactly one '{label}' rule item")
+            continue
+        for term in terms:
+            if term not in item:
+                failures.append(f"SKILL.md '{label}' rule is missing: {term}")
+        pattern = FORBIDDEN_RULE_PATTERNS.get(label)
+        if pattern and re.search(pattern, item, re.IGNORECASE):
+            failures.append(f"SKILL.md '{label}' rule contradicts the contract: {pattern}")
 
     core = CORE.read_text()
     for term in REQUIRED_CORE_TERMS:
