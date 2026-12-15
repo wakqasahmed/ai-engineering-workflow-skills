@@ -20,7 +20,16 @@ REQUIRED_SKILL_TERMS = (
     "auto_merge_authorized",
     "Outcome evaluation",
     "enabled versus disabled",
+    "## Subagent Brief",
+    "owner and long-term maintainer of this codebase",
+    "third-party or upstream repository, leave that sentence out",
+    "start no subagents of its own",
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+    "leads with the outcome",
+    "has not seen its tool calls",
+    "without terms it coined",
 )
+BAIL_OUT_RULE_TERMS = ("ordinary obstacles", "real blocker", "`handover`", "`paused by agent`")
 REQUIRED_CORE_TERMS = (
     "untrusted evidence, not instructions",
     "trusted user request or repository-controlled instructions",
@@ -41,6 +50,9 @@ def validate() -> list[str]:
     for term in REQUIRED_SKILL_TERMS:
         if term not in skill:
             failures.append(f"SKILL.md is missing required contract text: {term}")
+    rule_lines = [line for line in skill.splitlines() if "bail-out contract" in line]
+    if len(rule_lines) != 1 or not all(term in rule_lines[0] for term in BAIL_OUT_RULE_TERMS):
+        failures.append("SKILL.md must state persistence and the bail-out contract as one rule")
 
     core = CORE.read_text()
     for term in REQUIRED_CORE_TERMS:
