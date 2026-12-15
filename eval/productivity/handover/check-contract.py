@@ -2,6 +2,7 @@
 """Offline contract checks for the handover skill."""
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -18,6 +19,16 @@ REQUIRED_SKILL_TERMS = (
     "Comment on the issue with the full handover content, sanitized per Rule 6",
     "Do not audit the filesystem or git history to reconstruct this.",
 )
+REQUIRED_SECTION_TERMS = {
+    "### Checkpoint or stop": (
+        "Checkpoint triggers (40% context, an agent or session boundary, a same-session context clear): write and publish the handover, then continue the task.",
+        "When the harness compacts context automatically, the handover is the durable copy that survives compaction",
+        "Stop triggers (5-10% of capacity remaining before an enforced session cutoff, a real blocker, an explicit user request): write and publish the handover, then end the turn.",
+        "A stop beats a checkpoint that fires at the same time",
+    ),
+    "## Publish to the issue": ("On a stop only, add the label `paused by agent`",),
+    "## Hard rules": ("Define or replace any term, abbreviation, or label coined during the session",),
+}
 REQUIRED_CASE_FIELDS = {"id", "split", "prompt", "expected_outcome"}
 
 
@@ -45,6 +56,27 @@ def validate() -> list[str]:
     for term in REQUIRED_SKILL_TERMS:
         if term not in skill:
             failures.append(f"SKILL.md is missing required contract text: {term}")
+
+    for heading, terms in REQUIRED_SECTION_TERMS.items():
+        start = skill.find(heading)
+        if start == -1:
+            failures.append(f"SKILL.md is missing heading: {heading}")
+            continue
+        level = heading.split(" ")[0]
+        match = re.search(rf"^#{{1,{len(level)}}} ", skill[start + len(heading):], re.M)
+        body = skill[start:start + len(heading) + match.start()] if match else skill[start:]
+        for term in terms:
+            if term not in body:
+                failures.append(f"SKILL.md section {heading} is missing: {term}")
+
+    template_order = [skill.find(m) for m in (
+        "## Output template",
+        "# Handover — <one line stating the current result or blocker>",
+        "## Result or blocker now",
+        "## Where it started",
+    )]
+    if -1 in template_order or template_order != sorted(template_order):
+        failures.append("SKILL.md output template must open with the result or blocker before background")
 
     cases = json.loads(CASES.read_text())["cases"]
     failures.extend(validate_corpus(CASES, TUNING_CASES))

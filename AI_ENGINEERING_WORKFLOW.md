@@ -106,7 +106,8 @@ Definition of done:
 ### 7. Handover When Needed
 
 - Use `handover` when context will cross an agent or session boundary, when work is blocked, when only 5-10% of the session limit remains with work unfinished, when context usage passes 40% on unfinished multi-step work, or when non-obvious state must be preserved.
-- Publish the handover to the linked issue and add the `paused by agent` label so a fresh agent can find and resume half-done work.
+- Treat the 40% context trigger, agent or session boundaries, and same-session context clears as checkpoints: write and publish the handover, then keep working. Only 5-10% of capacity remaining before an enforced session cutoff, a real blocker, or a user request ends the turn, and a simultaneous stop beats a checkpoint.
+- Publish the handover to the linked issue. When the agent stops, also add the `paused by agent` label so a fresh agent can find and resume half-done work; at a checkpoint keep `picked by agent`, since the work stays active.
 - Do not create handovers for work that is already complete and legible from the issue, PR, and tests.
 
 ## Decision Rules
