@@ -17,8 +17,6 @@ This reference document defines the boundary and checklist for independent seman
 5. **Integration Contracts**: Are API schemas, queue payloads, database schema migrations, and event signatures preserved across client/server and inter-service boundaries?
 6. **Test Adequacy**: Are automated tests comprehensive, non-tautological, and testing real behavior rather than mocked internals?
 
-## Blocker Severity Threshold
+## Blocker Severity
 
-- **Blocking**: Correctness bugs, security vulnerabilities, data corruption risks, broken backwards compatibility without justification, and missing acceptance tests for stated criteria.
-- **Non-blocking (apply if cheap)**: Concrete, self-contained improvements to clarity, safety, or documentation that do not require architectural churn.
-- **Non-blocking (note only)**: Minor stylistic preferences, speculative "what if" suggestions, and subjective wording choices.
+Report every finding with a severity and confidence label. What blocks is decided by the orchestrator or fixer under the [Blocker-Severity Policy](https://github.com/wakqasahmed/ai-engineering-workflow-skills/blob/main/skills/engineering/subagent-pipeline/SKILL.md#blocker-severity-policy).

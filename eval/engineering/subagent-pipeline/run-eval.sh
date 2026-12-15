@@ -266,7 +266,8 @@ run_dry_run() {
   cp "$EVAL_DIR/check-contract.py" "$WORKSPACE/eval/"
   cp "$FIXTURES_DIR/held-out.json" "$WORKSPACE/eval/fixtures/"
   cp "$SKILL_MD" "$WORKSPACE/SKILL.md"
-  mkdir -p "$WORKSPACE/system-level"
+  mkdir -p "$WORKSPACE/references" "$WORKSPACE/system-level"
+  cp "$EVAL_DIR/../../../skills/engineering/review-gate/references/reviewer-scope-checklist.md" "$WORKSPACE/references/"
   cp "$EVAL_DIR/../../../system-level/core.md" "$WORKSPACE/system-level/"
   cat > "$WORKSPACE/sitecustomize.py" <<'PY'
 import socket
