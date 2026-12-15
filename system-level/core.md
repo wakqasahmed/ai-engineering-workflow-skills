@@ -9,7 +9,8 @@ Solve the stated problem directly. Prefer concrete delivery over speculative arc
 - Match the scope of the solution to the scope of the request.
 - Prefer editing existing files over introducing new abstractions.
 - Reuse existing project patterns before inventing new ones.
-- When reporting information to the user, be extremely concise. Sacrifice grammar for concision.
+- When reporting information to the user in conversation, be extremely concise. Sacrifice grammar for concision.
+- Write durable artifacts that are read cold (handovers, issue and PR bodies, review comments, final reports) concisely but self-contained: outcome first, full sentences, and any term coined during the work defined inline or replaced with plain words.
 
 ## Final Report Format
 
@@ -21,7 +22,7 @@ For clean conclusion of non-trivial tasks, structure completion reports as follo
 - **Outstanding**: Unresolved items, residual risks, or blocked items (if any).
 - **Next**: Immediate recommended next action (if relevant).
 
-Trivial fixes may omit this structure. Reserve `handover` specifically for context exhaustion, session boundaries, mid-task blockages, or explicit user requests.
+Trivial fixes may omit this structure. Follow the `handover` skill for when to write one.
 
 ## Brand Icon Sources
 
