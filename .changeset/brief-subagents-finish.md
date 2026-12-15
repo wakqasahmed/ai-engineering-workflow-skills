@@ -2,4 +2,4 @@
 "ai-engineering-workflow-skills": minor
 ---
 
-`subagent-pipeline` now has a Subagent Brief section for current Claude models: state code ownership on purpose (own repository versus third-party), one finish-or-hand-over rule that merges persistence through ordinary obstacles with the existing bail-out contract, no nested delegation (with Claude Code's deterministic subagent caps), per-role effort defaults, approvals that name the action, and a self-contained final report. The contract check asserts these points.
+`subagent-pipeline` now has a Subagent Brief section for current Claude models. It separates orchestrator settings (per-role effort defaults, `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` to turn nesting off, approvals that name the action and are sent only after the applicable gates pass) from the text each brief carries: role-scoped context, code ownership only for the implementer on the owner's own repository, one finish-or-hand-over rule that works through ordinary obstacles and follows the `handover` checkpoint and stop triggers, no nested delegation, and a self-contained final report. The contract check asserts each of these within its own rule item.
