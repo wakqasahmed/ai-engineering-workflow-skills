@@ -14,6 +14,8 @@ mkdir -p "$WORKSPACE/eval/fixtures"
 cp "$EVAL_DIR/check-contract.py" "$WORKSPACE/eval/"
 cp "$EVAL_DIR/fixtures/held-out.json" "$WORKSPACE/eval/fixtures/"
 cp "$EVAL_DIR/../../../skills/engineering/review-gate/SKILL.md" "$WORKSPACE/SKILL.md"
+mkdir -p "$WORKSPACE/references"
+cp "$EVAL_DIR/../../../skills/engineering/review-gate/references/reviewer-scope-checklist.md" "$WORKSPACE/references/"
 cat > "$WORKSPACE/sitecustomize.py" <<'PY'
 import socket
 def blocked(*args, **kwargs):
