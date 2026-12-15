@@ -17,10 +17,10 @@ Produce a compact, structured summary so a fresh agent or session can continue w
 
 ### Checkpoint or stop
 
-- Checkpoint triggers (40% context, an agent or session boundary): write and publish the handover, then continue the task. When the harness compacts context automatically, the handover is the durable copy that survives compaction, so stopping early would discard work that could still be done.
-- Stop triggers (the 5-10% session limit, a real blocker, an explicit user request): write and publish the handover, then end the turn.
+- Checkpoint triggers (40% context, an agent or session boundary, a same-session context clear): write and publish the handover, then continue the task. When the harness compacts context automatically, the handover is the durable copy that survives compaction, so stopping early would discard work that could still be done.
+- Stop triggers (5-10% of capacity remaining before an enforced session cutoff, a real blocker, an explicit user request): write and publish the handover, then end the turn. A stop beats a checkpoint that fires at the same time, because the cutoff leaves no room to keep working. A clear that comes with a request to end the turn is a stop.
 
-Skip it when ample context remains and work is progressing, or when the work is complete and legible from the issue, PR, and tests.
+Skip it when no trigger above has fired and work is progressing, or when the work is complete and legible from the issue, PR, and tests.
 
 ## How to produce it
 
@@ -44,15 +44,18 @@ Skip it when ample context remains and work is progressing, or when the work is 
 If the work traces to a GitHub issue or PR:
 
 1. Comment on the issue with the full handover content, sanitized per Rule 6 above (workspace paths converted to repository-relative, other local paths redacted, temp file path omitted) — temp directories do not survive; the comment is the durable copy.
-2. Add the label `paused by agent` (create it if missing). It marks half-done work waiting for pickup and pairs with `picked by agent`.
-3. The agent that resumes removes `paused by agent`, applies `picked by agent`, and continues from the "Pick up here" line.
+2. On a stop only, add the label `paused by agent` (create it if missing). It marks half-done work waiting for pickup and pairs with `picked by agent`. On a checkpoint, keep `picked by agent` in place: the same agent is still working, and a pause label would invite a second agent onto the same work.
+3. The agent that resumes after a stop removes `paused by agent`, applies `picked by agent`, and continues from the "Pick up here" line.
 
 If no issue exists, report the handover file path in chat instead.
 
 ## Output template — use this structure every time
 
 ```
-# Handover — <one-line title of what this session was about>
+# Handover — <one line stating the current result or blocker>
+
+## Result or blocker now
+<1-2 sentences: where the work stands, or "none" if nothing is blocked>
 
 ## Where it started
 <2-3 sentences: what was asked, key framing or constraints that emerged>
@@ -87,5 +90,5 @@ If no issue exists, report the handover file path in chat instead.
 - Absolute paths always in the local artifact so an agent on the same host can locate files directly; in the public issue/PR comment, use repository-relative paths and replace host-specific paths with [local path redacted] to protect environment privacy.
 - If a plan file drove the session, name it first under "Key files."
 - Terse and concrete: paths, commands, IDs, decisions. Prefer links to issues, PRs, and files over prose. No retrospective, no hype, no emojis.
-- Define or replace any term, abbreviation, or label coined during the session; the reader has not seen the session. Write full sentences with the outcome first.
+- Define or replace any term, abbreviation, or label coined during the session: spell out its meaning inline on first use or use plain words, because the reader has not seen the session. Lead with the outcome and write explanatory prose in full sentences; list items and `none` values stay short.
 - No next steps beyond the single "Pick up here" line — the next agent decides.

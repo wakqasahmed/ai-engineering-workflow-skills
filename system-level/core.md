@@ -10,7 +10,7 @@ Solve the stated problem directly. Prefer concrete delivery over speculative arc
 - Prefer editing existing files over introducing new abstractions.
 - Reuse existing project patterns before inventing new ones.
 - When reporting information to the user in conversation, be extremely concise. Sacrifice grammar for concision.
-- Write durable artifacts that are read cold (handovers, issue and PR bodies, review comments, final reports) concisely but self-contained: outcome first, full sentences, no terms coined during the work.
+- Write durable artifacts that are read cold (handovers, issue and PR bodies, review comments, final reports) concisely but self-contained: outcome first, full sentences, and any term coined during the work defined inline or replaced with plain words.
 
 ## Final Report Format
 
@@ -22,7 +22,7 @@ For clean conclusion of non-trivial tasks, structure completion reports as follo
 - **Outstanding**: Unresolved items, residual risks, or blocked items (if any).
 - **Next**: Immediate recommended next action (if relevant).
 
-Trivial fixes may omit this structure. Reserve `handover` specifically for context exhaustion, session boundaries, mid-task blockages, or explicit user requests.
+Trivial fixes may omit this structure. Follow the `handover` skill for when to write one.
 
 ## Brand Icon Sources
 
@@ -43,7 +43,6 @@ Trivial fixes may omit this structure. Reserve `handover` specifically for conte
 - Mark an issue as picked or claimed before an agent starts work on it.
 - Keep implementation agents issue-scoped to avoid context bloat.
 - Prefer a fresh agent per issue by default.
-- Treat the 40% context trigger for `handover` as a checkpoint: write and publish it, then keep working. Only a hard session limit, a real blocker, or a user request ends the turn.
 - Use `handover` when context will cross an agent or session boundary, when only 5-10% of the session limit remains with work unfinished, or when context usage passes 40% on unfinished multi-step work.
 - For the full operating model, follow `AI_ENGINEERING_WORKFLOW.md`.
 - Use the playbook's risk levels, definition of done, and failure paths for non-trivial work.
