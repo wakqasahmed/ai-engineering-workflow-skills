@@ -53,7 +53,7 @@ Use these 12 smells as semantic heuristics during review. Documented repository 
 
 The reviewer should read the issue, acceptance criteria, automated review output (if present), CI results, and the PR diff first. Pull more context only when needed.
 
-Report every finding you can support with evidence, with no cap on count and no severity cutoff: a reviewer told to report only serious issues or to be conservative follows that literally and reports less. Label each finding's severity and confidence, and report low-confidence findings as such. Deciding what blocks is a separate step, done by the orchestrator or fixer against the [Blocker-Severity Policy](https://github.com/wakqasahmed/ai-engineering-workflow-skills/blob/main/skills/engineering/subagent-pipeline/SKILL.md#blocker-severity-policy); your labels are a proposal for that step.
+Report every finding you can support with evidence, with no cap on count and no severity cutoff: a reviewer told to report only serious issues or to be conservative may follow that literally and report less (Anthropic, Opus 5 prompting guide). Label each finding's severity and confidence, and report low-confidence findings as such. Deciding what blocks is a separate step, done by the orchestrator or fixer against the [Blocker-Severity Policy](https://github.com/wakqasahmed/ai-engineering-workflow-skills/blob/main/skills/engineering/subagent-pipeline/SKILL.md#blocker-severity-policy); your labels are a proposal for that step.
 
 ## Proportional Performance & Reliability Checks
 
