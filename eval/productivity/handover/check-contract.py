@@ -16,6 +16,9 @@ REQUIRED_SKILL_TERMS = (
     "Do not duplicate content already captured in other artifacts",
     "No next steps beyond the single \"Pick up here\" line",
     "Comment on the issue with the full handover content, sanitized per Rule 6",
+    "Checkpoint triggers (40% context, an agent or session boundary): write and publish the handover, then continue the task.",
+    "Stop triggers (the 5-10% session limit, a real blocker, an explicit user request): write and publish the handover, then end the turn.",
+    "Define or replace any term, abbreviation, or label coined during the session",
     "Do not audit the filesystem or git history to reconstruct this.",
 )
 REQUIRED_CASE_FIELDS = {"id", "split", "prompt", "expected_outcome"}

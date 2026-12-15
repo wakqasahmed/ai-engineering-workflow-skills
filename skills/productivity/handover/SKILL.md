@@ -11,9 +11,14 @@ Produce a compact, structured summary so a fresh agent or session can continue w
 ## When to invoke
 
 - 5-10% of the session limit remains with work unfinished: pause at the next safe point and write the handover — don't run to the last token and stop silently.
-- Context usage passes 40% of the window on unfinished multi-step work.
+- Context usage passes 40% of the window on unfinished multi-step work. This is a checkpoint, not a stop (see below).
 - Context is about to cross an agent, session, or clear boundary — including when the user signals they're about to clear context — or work is blocked and non-obvious state must be preserved.
 - User says "handoff", "handover", "wrap up session", or a near-equivalent.
+
+### Checkpoint or stop
+
+- Checkpoint triggers (40% context, an agent or session boundary): write and publish the handover, then continue the task. When the harness compacts context automatically, the handover is the durable copy that survives compaction, so stopping early would discard work that could still be done.
+- Stop triggers (the 5-10% session limit, a real blocker, an explicit user request): write and publish the handover, then end the turn.
 
 Skip it when ample context remains and work is progressing, or when the work is complete and legible from the issue, PR, and tests.
 
@@ -82,4 +87,5 @@ If no issue exists, report the handover file path in chat instead.
 - Absolute paths always in the local artifact so an agent on the same host can locate files directly; in the public issue/PR comment, use repository-relative paths and replace host-specific paths with [local path redacted] to protect environment privacy.
 - If a plan file drove the session, name it first under "Key files."
 - Terse and concrete: paths, commands, IDs, decisions. Prefer links to issues, PRs, and files over prose. No retrospective, no hype, no emojis.
+- Define or replace any term, abbreviation, or label coined during the session; the reader has not seen the session. Write full sentences with the outcome first.
 - No next steps beyond the single "Pick up here" line — the next agent decides.
